@@ -34,6 +34,14 @@ Ask your agent, e.g. *"audit this contract"* or *"is this Solidity safe?"* point
 - **Large batches are handled automatically.** Every function’s complete reasoning and verdict is printed; if a function cannot be processed, the full endpoint error is printed. On a 429, the CLI waits 61 seconds, retries the same safe request, and continues the contract. Use `--rate-limit-wait SECONDS` to override the delay.
 - Very large individual functions may still hit the portal's token cap; their complete error response is shown.
 
+## Model weights
+
+The weights behind this skill are available as a gated release on Hugging Face:
+
+[**l-lyubenov/model-alpha**](https://huggingface.co/l-lyubenov/model-alpha)
+
+The release is byte-identical to the weights served by the live Vast endpoint (AWQ pack-quantized int4, ~5.7 GB). Manual approval required — request access from your Hugging Face account.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
